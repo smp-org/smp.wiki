@@ -20,7 +20,7 @@ brew cask install docker dotnet
 - Docker ([installation guide][4])
 - git (`sudo apt install git`)
 - Node.js (and npm) ([installation guide][6])
-- Angular CLI (npm install -g @angular/cli)
+- Angular CLI (`npm install -g @angular/cli`)
 
 ### Installation
 1. Create a Docker container from the Microsoft SQL Server image ([guide][2] note: you may need to adjust the image for your Linux distribution).

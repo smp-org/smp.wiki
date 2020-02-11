@@ -32,7 +32,7 @@ brew cask install docker dotnet
 7. Execute `dotnet test` to run the tests.
 8. cd to src/Smp.Web/ClientApp.
 9. Execute `npm install` to get all the npm packages needed for the SMP Web App.
-10 Execute `ng build` to build the Web App.
+10. Execute `ng build` to build the Web App.
 11. Execute `cd ..` to return to the Smp.Web directory.
 12. Execute `dotnet run` to launch the Web App.
 13. Navigate to `https://localhost:5001` to access the SMP Web App.

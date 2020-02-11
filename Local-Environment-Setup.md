@@ -19,7 +19,7 @@ brew cask install docker dotnet
 - .NET Core 3.1 SDK ([installation guide][3])
 - Docker ([installation guide][4])
 - git (`sudo apt install git`)
-- Node.js (and npm) ([installation guide[6])
+- Node.js (and npm) ([installation guide][6])
 - Angular CLI (npm install -g @angular/cli)
 
 ### Installation

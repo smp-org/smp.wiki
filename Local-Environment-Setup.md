@@ -17,7 +17,7 @@ brew cask install docker dotnet
 
 ### Prerequisites
 - .NET Core 3.1 SDK ([installation guide][3])
-- Docker ([installation guide][4])
+- Docker (installation guides: [Ubuntu][4], [Debian][7] [Debian guide can work for Ubuntu with `apt install`])
 - git (`sudo apt install git`)
 - Node.js (and npm) ([installation guide][6])
 - Angular CLI (`npm install -g @angular/cli`)
@@ -44,3 +44,4 @@ brew cask install docker dotnet
 [4]: https://docs.docker.com/install/linux/docker-ce/ubuntu/
 [5]: https://github.com/smp-org/smp#dependencies
 [6]: https://nodejs.org/en/download/package-manager/
+[7]: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-debian-10

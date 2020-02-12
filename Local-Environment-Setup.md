@@ -31,7 +31,7 @@ brew cask install docker dotnet
 6. Edit `src/Smp.Migrations/Program.cs` to fit your DB connection string.
 7. Run the Smp.Migrations with `dotnet run` to set up the local SQL database.
 
-At this point, everything should be set up to start development. `npm install` and `ng build` may need to be used in the ClientApp directory.
+Note: It may be required to run `npm install` and `ng build` in the ClientApp directory to run the Web App.
 
 ## Windows
 
@@ -53,6 +53,8 @@ Note: If you are intending on running SQL Server in a Docker container, Hyper-V 
 5. Create `appsettings.json` in src/Smp.Web/ and add the required values ([example][5]). You will need to create your own signing key, and you will may to change the DB connection string to be valid for you (SQL Server should be fine, but SQL Express will require changes to the conneciton string).
 6. Edit `src/Smp.Migrations/Program.cs` to fit your DB connection string if necessary.
 7. Run the Smp.Migrations with `dotnet run` to set up the local SQL database.
+
+Note: It may be required to run `npm install` and `ng build` in the ClientApp directory to run the Web App.
 
 <!-- REFERENCES -->
 [1]: https://dotnet.microsoft.com/download

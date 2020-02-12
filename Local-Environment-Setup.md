@@ -34,13 +34,6 @@ brew cask install docker dotnet
 At this point, everything should be set up to start development. `npm install` and `ng build` may need to be used in the ClientApp directory.
 
 ## Windows
-1. If running SQL Server in a Docker container (see the guide in the Linux section), ensure the SQL Server Docker container is running. Otherwise, ensure SQL Server is running.
-2. Create a database named SMP.
-3. Clone the SMP repository (`git clone https://github.com/smp-org/smp.git`).
-4. cd into the repository directory.
-5. Create `appsettings.json` in src/Smp.Web/ and add the required values ([example][5]). You will need to create your own signing key, and you will may to change the DB connection string to be valid for you (SQL Server should be fine, but SQL Express will require changes to the conneciton string).
-6. Edit `src/Smp.Migrations/Program.cs` to fit your DB connection string if necessary.
-7. Run the Smp.Migrations with `dotnet run` to set up the local SQL database.
 
 ### Prerequisites
 - .NET Core 3.1 SDK ([download][8])
@@ -53,7 +46,13 @@ At this point, everything should be set up to start development. `npm install` a
 Note: If you are intending on running SQL Server in a Docker container, Hyper-V is required to run Docker Desktop in Windows, otherwise you will need to create a VM using software such as VirtualBox and VMware.
 
 ### Installation
-
+1. If running SQL Server in a Docker container (see the guide in the Linux section), ensure the SQL Server Docker container is running. Otherwise, ensure SQL Server is running.
+2. Create a database named SMP.
+3. Clone the SMP repository (`git clone https://github.com/smp-org/smp.git`).
+4. cd into the repository directory.
+5. Create `appsettings.json` in src/Smp.Web/ and add the required values ([example][5]). You will need to create your own signing key, and you will may to change the DB connection string to be valid for you (SQL Server should be fine, but SQL Express will require changes to the conneciton string).
+6. Edit `src/Smp.Migrations/Program.cs` to fit your DB connection string if necessary.
+7. Run the Smp.Migrations with `dotnet run` to set up the local SQL database.
 
 <!-- REFERENCES -->
 [1]: https://dotnet.microsoft.com/download

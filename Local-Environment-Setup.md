@@ -23,11 +23,11 @@ brew cask install docker dotnet
 - Angular CLI (`npm install -g @angular/cli`)
 
 ### Installation
-1. Create a Docker container from the Microsoft SQL Server image ([guide][2] note: you may need to adjust the image for your Linux distribution).
+1. Create a Docker container from the Microsoft SQL Server image ([guide][2]). You may need to adjust the image for your Linux distribution.
 2. Create a database named SMP.
 3. Clone the SMP repository (`git clone https://github.com/smp-org/smp.git`).
 4. cd to smp/src/
-5. Create `appsettings.json` in src/Smp.Web/ and add the required values ([example][5] note: you will need to create your own signing key, and you will need to change the connection string to be valid for you).
+5. Create `appsettings.json` in src/Smp.Web/ and add the required values ([example][5]). You will need to create your own signing key, and you will need to change the connection string to be valid for you.
 6. Execute `dotnet build` to build the projects.
 7. Execute `dotnet test` to run the tests.
 8. cd to src/Smp.Web/ClientApp.

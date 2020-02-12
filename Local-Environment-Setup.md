@@ -26,16 +26,12 @@ brew cask install docker dotnet
 1. Create a Docker container from the Microsoft SQL Server image ([guide][2]). You may need to adjust the image for your Linux distribution.
 2. Create a database named SMP.
 3. Clone the SMP repository (`git clone https://github.com/smp-org/smp.git`).
-4. cd to smp/src/
-5. Create `appsettings.json` in src/Smp.Web/ and add the required values ([example][5]). You will need to create your own signing key, and you will need to change the connection string to be valid for you.
-6. Execute `dotnet build` to build the projects.
-7. Execute `dotnet test` to run the tests.
-8. cd to src/Smp.Web/ClientApp.
-9. Execute `npm install` to get all the npm packages needed for the SMP Web App.
-10. Execute `ng build` to build the Web App.
-11. Execute `cd ..` to return to the Smp.Web directory.
-12. Execute `dotnet run` to launch the Web App.
-13. Navigate to `https://localhost:5001` to access the SMP Web App.
+4. cd into the repository directory.
+5. Create `appsettings.json` in src/Smp.Web/ and add the required values ([example][5]). You will need to create your own signing key, and you will need to change the DB connection string to be valid for you.
+6. Edit `src/Smp.Migrations/Program.cs` to fit your DB connection string.
+7. Run the Smp.Migrations with `dotnet run` to set up the local SQL database.
+
+At this point, everything should be set up to start development. `npm install` and `ng build` may need to be used in the ClientApp directory.
 
 <!-- REFERENCES -->
 [1]: https://dotnet.microsoft.com/download

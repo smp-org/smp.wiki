@@ -7,5 +7,5 @@ Since the `VARCHAR(MAX)` type in the database allows for storing _a lot_ of char
 | Field          | Max length |
 | -------------- | ---------- |
 | Posts.Content  | 10000      |
-| Users.Username | 256        |
+| Users.FullName | 256        |
 | Users.Password | 256        |

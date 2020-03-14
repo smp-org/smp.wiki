@@ -1,3 +1,46 @@
+# Route parameters – `ActivatedRoute`
+
+In some components, some details are retrieved using `ActivatedRoute`:
+
+```TypeScript
+constructor(private route: ActivatedRoute) {
+}
+
+this.route.snapshot.paramMap.get('id')
+```
+
+To mock this action in the unit tests, the `TestBed` configuration should have a the `ActivatedRoute` provided, similarly to the following:
+
+```TypeScript
+import { ActivatedRoute } from '@angular/router';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+
+let component: /* component class */;
+let fixture: ComponentFixture</* component class */>;
+
+beforeEach(() => {
+  TestBed.configureTestingModule({
+    imports: [RouterTestingModule, /* other imports */],
+    providers: [
+      {
+        provide: ActivatedRoute,
+        useValue: {
+          snapshot: {
+            paramMap: {
+              get: anyArg => 'bob',
+            },
+          },
+        },
+      },
+    ],
+  }).compileComponents();
+  fixture = TestBed.createComponent(ProfileComponent);
+  component = fixture.componentInstance;
+  fixture.detectChanges();
+});
+```
+
 # Spying
 
 ### Prefer the built-in `expect` functions for verifying calls

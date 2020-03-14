@@ -1,53 +1,10 @@
 # Table of Contents
 
-- [Route parameters](#route-parameters--activatedroute)
 - [Spy](#spy)
   - [Prever verbose `expect` functions](#prefer-verbose-expect-functions)
   - [Prefer `callFake()`](#prefer-callfake)
   - [Spying on `@ViewChild`](#spying-on-viewchild)
-
-# Route parameters – `ActivatedRoute`
-
-In some components, some details are retrieved using `ActivatedRoute`:
-
-```TypeScript
-constructor(private route: ActivatedRoute) {
-}
-
-this.route.snapshot.paramMap.get('id')
-```
-
-To mock this action in the unit tests, the `TestBed` configuration should have a the `ActivatedRoute` provided, similarly to the following:
-
-```TypeScript
-import { ActivatedRoute } from '@angular/router';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
-
-let component: /* component class */;
-let fixture: ComponentFixture</* component class */>;
-
-beforeEach(() => {
-  TestBed.configureTestingModule({
-    imports: [RouterTestingModule, /* other imports */],
-    providers: [
-      {
-        provide: ActivatedRoute,
-        useValue: {
-          snapshot: {
-            paramMap: {
-              get: anyArg => 'bob',
-            },
-          },
-        },
-      },
-    ],
-  }).compileComponents();
-  fixture = TestBed.createComponent(ProfileComponent);
-  component = fixture.componentInstance;
-  fixture.detectChanges();
-});
-```
+- [Route parameters](#route-parameters--activatedroute)
 
 # Spy
 
@@ -103,4 +60,47 @@ component.feedComponent = new FeedComponent(TestBed.get(PostsService));
 spyOn(component.feedComponent, 'getPosts');
 component.updatePosts();
 expect(component.feedComponent.getPosts).toHaveBeenCalledTimes(1);
+```
+
+# Route parameters – `ActivatedRoute`
+
+In some components, some details are retrieved using `ActivatedRoute`:
+
+```TypeScript
+constructor(private route: ActivatedRoute) {
+}
+
+this.route.snapshot.paramMap.get('id')
+```
+
+To mock this action in the unit tests, the `TestBed` configuration should have a the `ActivatedRoute` provided, similarly to the following:
+
+```TypeScript
+import { ActivatedRoute } from '@angular/router';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+
+let component: /* component class */;
+let fixture: ComponentFixture</* component class */>;
+
+beforeEach(() => {
+  TestBed.configureTestingModule({
+    imports: [RouterTestingModule, /* other imports */],
+    providers: [
+      {
+        provide: ActivatedRoute,
+        useValue: {
+          snapshot: {
+            paramMap: {
+              get: anyArg => 'bob',
+            },
+          },
+        },
+      },
+    ],
+  }).compileComponents();
+  fixture = TestBed.createComponent(ProfileComponent);
+  component = fixture.componentInstance;
+  fixture.detectChanges();
+});
 ```

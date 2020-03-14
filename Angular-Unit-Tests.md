@@ -1,15 +1,19 @@
-Prefer spying on a call, but prefer the built-in `expect` methods for verifying the calls.
+# Spying
+
+### Prefer the built-in `expect` functions for verifying calls
+
+The built-in functions are more readable than checking the internal fields of the `Spy` object directly.
 
 ```TypeScript
+// src/app/profile/profile.component.spec.ts
+const usersServiceGetUserSpy: jasmine.Spy = spyOn(TestBed.get(UsersService), 'getUser')
+  .and.returnValue(of(userMock));
+
 // Prefer this:
-afterEach(() => {
-  expect(TestBed.get(UsersService).getUser).toHaveBeenCalledTimes(1)
-  expect(TestBed.get(UsersService).getUser).toHaveBeenCalledWith('bob');
-});
+expect(TestBed.get(UsersService).getUser).toHaveBeenCalledTimes(1)
+expect(TestBed.get(UsersService).getUser).toHaveBeenCalledWith('bob');
 
 // Over this:
-afterEach(() => {
-  expect(usersServiceGetUserSpy.calls.count()).toEqual(1);
-  expect(usersServiceGetUserSpy.calls.argsFor(0)).toEqual(['bob']);
-});
+expect(usersServiceGetUserSpy.calls.count()).toEqual(1);
+expect(usersServiceGetUserSpy.calls.argsFor(0)).toEqual(['bob']);
 ```

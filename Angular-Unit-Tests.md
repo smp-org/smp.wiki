@@ -1,3 +1,8 @@
+# Table of Contents
+
+- [Route parameters](#route-parameters--activatedroute)
+- [Spy](#spy)
+
 # Route parameters – `ActivatedRoute`
 
 In some components, some details are retrieved using `ActivatedRoute`:
@@ -41,7 +46,7 @@ beforeEach(() => {
 });
 ```
 
-# Spying
+# Spy
 
 ### Prefer the built-in `expect` functions for verifying calls
 

@@ -1,7 +1,7 @@
 # Table of Contents
 
 - [Spy](#spy)
-  - [Prever verbose `expect` functions](#prefer-verbose-expect-functions)
+  - [Prefer verbose `expect` functions](#prefer-verbose-expect-functions)
   - [Prefer `callFake()`](#prefer-callfake)
   - [Spying on `@ViewChild`](#spying-on-viewchild)
 - [Route Parameters – `ActivatedRoute`](#route-parameters--activatedroute)

@@ -1,1 +1,1 @@
-<a href="#">&uarr; Go to top</a>
+<p align="center"><a href="#">&uarr; Go to top</a></p>

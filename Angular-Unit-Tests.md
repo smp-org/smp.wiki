@@ -83,3 +83,21 @@ usersServiceGetUserSpy.and.callFake((userId) => {
 // Over this:
 usersServiceGetUserSpy.and.returnValue(of(userMock));
 ```
+
+### Spying on `@ViewChild`
+
+`@ViewChild` spying can be achieved by supplying the field's value manually, like in the following:
+
+```TypeScript
+// src/app/profile/profile.component.ts
+@ViewChild(FeedComponent) feedComponent: FeedComponent;
+public updatePosts(): void {
+  this.feedComponent.getPosts();
+}
+
+// src/app/profile/profile.component.spec.ts
+component.feedComponent = new FeedComponent(TestBed.get(PostsService));
+spyOn(component.feedComponent, 'getPosts');
+component.updatePosts();
+expect(component.feedComponent.getPosts).toHaveBeenCalledTimes(1);
+```

@@ -4,7 +4,7 @@
   - [Prever verbose `expect` functions](#prefer-verbose-expect-functions)
   - [Prefer `callFake()`](#prefer-callfake)
   - [Spying on `@ViewChild`](#spying-on-viewchild)
-- [Route parameters](#route-parameters--activatedroute)
+- [Route Parameters – `ActivatedRoute`](#route-parameters--activatedroute)
 
 # Spy
 
@@ -62,7 +62,7 @@ component.updatePosts();
 expect(component.feedComponent.getPosts).toHaveBeenCalledTimes(1);
 ```
 
-# Route parameters – `ActivatedRoute`
+# Route Parameters – `ActivatedRoute`
 
 In some components, some details are retrieved using `ActivatedRoute`:
 

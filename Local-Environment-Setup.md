@@ -63,6 +63,22 @@ dotnet build
 dotnet run
 ```
 
+7. Build the client app.
+
+```bash
+cd smp/src/Smp.Web/ClientApp
+npm install
+ng build
+```
+
+8. Build and run the API.
+
+```bash
+cd smp/src/Smp.Web
+dotnet build
+dotnet run
+```
+
 # Linux
 
 ### Prerequisites

@@ -7,17 +7,14 @@
 # macOS
 
 ### Prerequisites
-- `dotnet` SDK,
-- Docker with MS SQL Server.
+
+- [.NET Core 3.1 SDK](https://docs.microsoft.com/en-gb/dotnet/core/install/sdk?pivots=os-macos),
+- Docker (`brew cask install docker`).
 
 ### Installation
 
-1. Download and install the .NET Core SDK from [the Microsoft's website][1].
-2. Install Docker
-```bash
-brew cask install docker dotnet
-```
-3. Setup Docker by following [the Microsoft's tutorial][2].
+1. Setup Docker by following [Microsoft's tutorial][2].
+
 ```bash
 docker run -e "ACCEPT_EULA=Y" \
    -e "SA_PASSWORD=<your_password>" \
@@ -25,7 +22,8 @@ docker run -e "ACCEPT_EULA=Y" \
    --name sql1 \
    -d mcr.microsoft.com/mssql/server
 ```
-4. Create the database.
+
+2. Create the database.
 
 ```bash
 # Connect to the Docker container
@@ -43,7 +41,7 @@ CREATE DATABASE SMP
 GO
 ```
 
-5. Change the `Program.cs` file in the `Smp.Migrations` project.
+3. Change the `Program.cs` file in the `Smp.Migrations` project.
 
 ```csharp
 var connectionString = new SqlConnectionStringBuilder
@@ -55,7 +53,7 @@ var connectionString = new SqlConnectionStringBuilder
 }.ConnectionString;
 ```
 
-6. Run the migrations.
+4. Run the migrations.
 
 ```bash
 cd smp/src/Smp.Migrations
@@ -63,7 +61,7 @@ dotnet build
 dotnet run
 ```
 
-7. Build the client app.
+5. Build the client app.
 
 ```bash
 cd smp/src/Smp.Web/ClientApp
@@ -71,7 +69,7 @@ npm install
 ng build
 ```
 
-8. Build and run the API.
+6. Build and run the API.
 
 ```bash
 cd smp/src/Smp.Web
@@ -84,6 +82,7 @@ The app is now running at https://localhost:5001/.
 # Linux
 
 ### Prerequisites
+
 - .NET Core 3.1 SDK ([installation guide][3])
 - Docker (installation guides: [Ubuntu][4], [Debian][7] [Debian guide can work for Ubuntu with `apt install`])
 - git (`sudo apt install git`)
@@ -91,6 +90,7 @@ The app is now running at https://localhost:5001/.
 - Angular CLI (`npm install -g @angular/cli`)
 
 ### Installation
+
 1. Create a Docker container from the Microsoft SQL Server image ([guide][2]). You may need to adjust the image for your Linux distribution.
 2. Create a database named SMP.
 3. Clone the SMP repository (`git clone https://github.com/smp-org/smp.git`).
@@ -104,8 +104,9 @@ Note: It may be required to run `npm install` and `ng build` in the ClientApp di
 # Windows
 
 ### Prerequisites
+
 - .NET Core 3.1 SDK ([download][8])
-- SQL Server ([download][11]) (if not running SQL Server in a Docker container) 
+- SQL Server ([download][11]) (if not running SQL Server in a Docker container)
 - Docker (optional: only if intending on running SQL Server in a Docker container.)
 - git ([download][9])
 - Node.js (and npm) ([download][10])
@@ -114,6 +115,7 @@ Note: It may be required to run `npm install` and `ng build` in the ClientApp di
 Note: If you are intending on running SQL Server in a Docker container, Hyper-V is required to run Docker Desktop in Windows, otherwise you will need to create a VM using software such as VirtualBox and VMware.
 
 ### Installation
+
 1. If running SQL Server in a Docker container (see the guide in the Linux section), ensure the SQL Server Docker container is running. Otherwise, ensure SQL Server is running.
 2. Create a database named SMP.
 3. Clone the SMP repository (`git clone https://github.com/smp-org/smp.git`).
@@ -125,7 +127,8 @@ Note: If you are intending on running SQL Server in a Docker container, Hyper-V 
 Note: It may be required to run `npm install` and `ng build` in the ClientApp directory to run the Web App.
 
 <!-- REFERENCES -->
-[1]: https://dotnet.microsoft.com/download
+
+[1]: https://docs.microsoft.com/en-gb/dotnet/core/install/sdk?pivots=os-macos
 [2]: https://docs.microsoft.com/en-us/sql/linux/quickstart-install-connect-docker?view=sql-server-ver15&pivots=cs1-bash
 [3]: https://docs.microsoft.com/dotnet/core/install/linux-package-managers
 [4]: https://docs.docker.com/install/linux/docker-ce/ubuntu/

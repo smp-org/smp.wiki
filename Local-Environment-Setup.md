@@ -79,6 +79,8 @@ dotnet build
 dotnet run
 ```
 
+The app is now running at https://localhost:5001/.
+
 # Linux
 
 ### Prerequisites

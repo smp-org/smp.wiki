@@ -1,10 +1,16 @@
+# Table of Contents
+
+- [macOS](#macOS)
+- [Linux](#linux)
+- [Windows](#windows)
+
 ## macOS
 
 ### Prerequisites
-- `dotnet` runtime,
+- `dotnet` SDK,
 - Docker with MS SQL Server.
 
-#### Installation
+### Installation
 
 1. Download and install the .NET Core SDK from [the Microsoft's website][1].
 2. Install Docker

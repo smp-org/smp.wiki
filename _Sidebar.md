@@ -4,13 +4,13 @@
 
 #### Setup
 
-- [Local Environment Setup](./Local-Environment-Setup.md)
+- [[Local Environment Setup]]
 
 #### Unit Testing
 
-- [Angular Unit Tests](./Angular-Unit-Tests.md)
+- [[Angular Unit Tests]]
 
 #### Miscellaneous
 
-- [Decision Journal](Decision-Journal.md)
+- [[Decision Journal]]
 

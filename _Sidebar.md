@@ -1,7 +1,5 @@
 ### Table of Contents
 
-<hr />
-
 #### Setup
 
 - [[Local Environment Setup]]

@@ -20,10 +20,47 @@ brew cask install docker dotnet
 3. Setup Docker by following [the Microsoft's tutorial][2].
 ```bash
 docker run -e "ACCEPT_EULA=Y" \
-   -e "SA_PASSWORD=<YourStrong@Passw0rd>" \
+   -e "SA_PASSWORD=<your_password>" \
    -p 1433:1433 \
    --name sql1 \
    -d mcr.microsoft.com/mssql/server
+```
+4. Create the database.
+
+```bash
+# Connect to the Docker container
+sudo docker exec -it sql1 "bash"
+```
+
+```bash
+# Connect to the SQL Server
+/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "<your_password>"
+```
+
+```SQL
+-- Create the database
+CREATE DATABASE SMP
+GO
+```
+
+5. Change the `Program.cs` file in the `Smp.Migrations` project.
+
+```csharp
+var connectionString = new SqlConnectionStringBuilder
+{
+    DataSource = ".",
+    InitialCatalog = "SMP",
+    UserID = "sa", // "sa" is the default username for SQL Server
+    Password = "<your_password>"
+}.ConnectionString;
+```
+
+6. Run the migrations.
+
+```bash
+cd smp/src/Smp.Migrations
+dotnet build
+dotnet run
 ```
 
 # Linux

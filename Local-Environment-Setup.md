@@ -4,7 +4,7 @@
 - [Linux](#linux)
 - [Windows](#windows)
 
-## macOS
+# macOS
 
 ### Prerequisites
 - `dotnet` SDK,
@@ -18,8 +18,15 @@
 brew cask install docker dotnet
 ```
 3. Setup Docker by following [the Microsoft's tutorial][2].
+```bash
+docker run -e "ACCEPT_EULA=Y" \
+   -e "SA_PASSWORD=<YourStrong@Passw0rd>" \
+   -p 1433:1433 \
+   --name sql1 \
+   -d mcr.microsoft.com/mssql/server
+```
 
-## Linux
+# Linux
 
 ### Prerequisites
 - .NET Core 3.1 SDK ([installation guide][3])
@@ -39,7 +46,7 @@ brew cask install docker dotnet
 
 Note: It may be required to run `npm install` and `ng build` in the ClientApp directory to run the Web App.
 
-## Windows
+# Windows
 
 ### Prerequisites
 - .NET Core 3.1 SDK ([download][8])

@@ -36,12 +36,13 @@ const usersServiceGetUserSpy: jasmine.Spy = spyOn(TestBed.get(UsersService), 'ge
   .and.returnValue(of(userMock));
 
 // Prefer this:
-usersServiceGetUserSpy.and.callFake((userId) => {
-  return of(userMock);
-});
+usersServiceGetUserSpy.and.callFake(() => of(userMock));
 
 // Over this:
 usersServiceGetUserSpy.and.returnValue(of(userMock));
+
+// Either way, check the arguments:
+expect(TestBed.get(UsersService).getUser).toHaveBeenCalledWith('bob');
 ```
 
 ### Spying on `@ViewChild`

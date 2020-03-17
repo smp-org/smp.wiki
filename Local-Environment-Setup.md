@@ -153,7 +153,7 @@ The app should now running at https://localhost:5001/.
 - [.NET Core 3.1 SDK][8]
 - [SQL Server][11] (if not running SQL Server in a Docker container)
 - Docker (optional: only if intending on running SQL Server in a Docker container.)
-- [Node.js (and npm)][download][10]
+- [Node.js (and npm)][10]
 - Angular CLI (`npm install -g @angular/cli`)
 
 Note: If you are intending on running SQL Server in a Docker container, Hyper-V is required to run Docker Desktop in Windows, otherwise you will need to create a VM using software such as VirtualBox and VMware.
